@@ -4,14 +4,22 @@ const express = require("express");
 const session = require("express-session");
 const passport = require("passport");
 
+const connectDB = require("./config/db");
 require("./config/passport");
 
 const authRoutes = require("./routes/auth");
 
 const app = express();
 
+// ✅ Connect MongoDB
+connectDB();
+
 // ✅ EJS setup
 app.set("view engine", "ejs");
+
+// ✅ Parse Form Data
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 // ✅ Static files
 app.use(express.static("public"));
@@ -29,7 +37,7 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-// 🔥 GLOBAL USER (IMPORTANT for navbar, UI everywhere)
+// ✅ Global user
 app.use((req, res, next) => {
     res.locals.user = req.user || null;
     next();
@@ -37,31 +45,36 @@ app.use((req, res, next) => {
 
 // ================= ROUTES =================
 
-// Home (Login page)
+// Home (Login)
 app.get("/", (req, res) => {
     res.render("login");
 });
 
-// Register page
+// Register Page
 app.get("/register", (req, res) => {
     res.render("register");
 });
 
-// Dashboard (protected route)
+// Dashboard
 app.get("/dashboard", (req, res) => {
+
     if (!req.user) {
         return res.redirect("/");
     }
 
     res.render("dashboard", {
-        user: req.user
+        user: req.user,
     });
+
 });
 
-// Google Auth routes
+// Auth Routes
 app.use("/auth", authRoutes);
 
 // ================= SERVER =================
-app.listen(3000, () => {
-    console.log("Server running at http://localhost:3000");
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
 });

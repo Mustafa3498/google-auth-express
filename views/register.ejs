@@ -9,7 +9,6 @@
 
 <body class="bg-gray-100">
 
-    <!-- NAVBAR (optional if you have partials) -->
     <nav class="flex justify-between items-center px-6 py-4 bg-white shadow">
         <h1 class="text-xl font-bold">MyApp</h1>
 
@@ -27,34 +26,57 @@
         </div>
     </nav>
 
-    <!-- REGISTER BOX -->
     <div class="flex justify-center items-center h-[80vh]">
 
         <div class="bg-white p-8 rounded shadow w-96">
 
-            <h2 class="text-2xl font-bold mb-5 text-center">Create Account</h2>
+            <h2 class="text-2xl font-bold mb-5 text-center">
+                Create Account
+            </h2>
 
-            <form>
+            <!-- FORM START -->
+            <form action="/auth/register" method="POST">
 
-                <input type="text" placeholder="Name"
-                    class="w-full border p-2 mb-3 rounded">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Name"
+                    class="w-full border p-2 mb-3 rounded"
+                    required>
 
-                <input type="email" placeholder="Email"
-                    class="w-full border p-2 mb-3 rounded">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    class="w-full border p-2 mb-3 rounded"
+                    required>
 
-                <input type="password" placeholder="Password"
-                    class="w-full border p-2 mb-3 rounded">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    class="w-full border p-2 mb-3 rounded"
+                    required>
 
-                <button type="button"
+                <button
+                    type="submit"
                     class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">
+
                     Register
+
                 </button>
 
             </form>
+            <!-- FORM END -->
 
             <p class="text-sm text-center mt-4">
+
                 Already have an account?
-                <a href="/" class="text-blue-500">Login</a>
+
+                <a href="/" class="text-blue-500">
+                    Login
+                </a>
+
             </p>
 
         </div>

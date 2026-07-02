@@ -1,5 +1,8 @@
-const router = require("express").Router();
+const express = require("express");
 const passport = require("passport");
+const { register, login } = require('../controllers/authController.js');
+
+const router = express.Router();
 
 router.get("/google",
 
@@ -9,9 +12,22 @@ passport.authenticate("google", {
 
 );
 
-router.get(
+router.post('/register', register);
+router.post('/login', login);
 
-"/google/callback",
+// router.post('/register', async (req, res) => {
+
+
+//     try {
+        
+//     } catch (error) {
+
+//     }
+
+
+// });
+
+router.get("/google/callback",
 
 passport.authenticate("google", {
     failureRedirect: "/"
